@@ -25,8 +25,8 @@ public class SignupController {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
-    public SignupController(UserRepository userRepository, PasswordEncoder passwordEncoder, 
-                           JwtService jwtService) {
+    public SignupController(UserRepository userRepository, PasswordEncoder passwordEncoder,
+            JwtService jwtService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
@@ -36,7 +36,7 @@ public class SignupController {
     public ResponseEntity<LoginResponse> signup(@RequestBody SignupRequest request, HttpServletResponse response) {
         if (userRepository.existsByEmail(request.getEmail())) {
             return ResponseEntity.badRequest()
-                .body(new LoginResponse(false, "Email already registered", null, null, null, null, null));
+                    .body(new LoginResponse(false, "Email already registered", null, null, null, null, null, null));
         }
 
         User user = new User();
@@ -52,16 +52,16 @@ public class SignupController {
         setCookies(response, jwtToken, user.getEmail());
 
         return ResponseEntity.ok(new LoginResponse(
-            true,
-            "User registered successfully",
-            user.getId(),
-            user.getEmail(),
-            user.getName(),
-            user.getRole(),
-            jwtToken
-        ));
+                true,
+                "User registered successfully",
+                user.getId(),
+                user.getEmail(),
+                user.getName(),
+                user.getRole(),
+                user.getDoctorId(),
+                jwtToken));
     }
-    
+
     private void setCookies(HttpServletResponse response, String jwtToken, String email) {
         // Create JWT cookie
         Cookie jwtCookie = new Cookie("jwt_token", jwtToken);
