@@ -11,7 +11,9 @@ spring:
     allow-circular-references: true
   data:
     mongodb:
-      uri: mongodb+srv://23eg106c21_db_user:<password>@lifelink.iy3cmpk.mongodb.net/hospicoDB?retryWrites=true&w=majority&maxPoolSize=10&minPoolSize=5&maxIdleTimeMS=30000
+      # Set MONGODB_URI (or MONGO_DB_URI, used by docker-compose) in the environment or in backend/.env.
+      # The default below is only a local-development placeholder.
+      uri: ${MONGODB_URI:${MONGO_DB_URI:mongodb://localhost:27017/hospicoDB}}
       auto-index-creation: true
       connect-timeout: 10000
       socket-timeout: 10000
@@ -36,6 +38,11 @@ springdoc:
 
 application:
   name: hospital-booking-backend
+
+jwt:
+  # Base64-encoded key of at least 32 bytes, e.g. `openssl rand -base64 32`.
+  # If left as CHANGE_ME, a random key is generated at startup (tokens stop working after a restart).
+  secret: ${JWT_SECRET:CHANGE_ME}
 
 groq:
   api:
