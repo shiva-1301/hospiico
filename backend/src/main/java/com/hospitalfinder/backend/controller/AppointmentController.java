@@ -94,7 +94,12 @@ public class AppointmentController {
 
         appointment = appointmentRepository.save(appointment);
 
-        return ResponseEntity.ok(new AppointmentResponseDTO(appointment));
+        // Resolve names so clients (e.g. the LifeLink Android app) can show a readable confirmation
+        // instead of raw clinic/doctor IDs.
+        User bookingUser = appointment.getUserId() != null
+                ? userRepository.findById(appointment.getUserId()).orElse(null)
+                : null;
+        return ResponseEntity.ok(new AppointmentResponseDTO(appointment, clinicOpt.get(), doctorOpt.get(), bookingUser));
     }
 
     @GetMapping("/user/{userId}")
